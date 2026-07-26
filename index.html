@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexCore — Next-Gen Tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0A0A0F;
+  --bg2:      #111118;
+  --bg3:      #16161F;
+  --violet:   #7C3AED;
+  --violet2:  #9D5FF5;
+  --violet3:  #5B21B6;
+  --cyan:     #06B6D4;
+  --white:    #F4F4F6;
+  --muted:    #8B8B9E;
+  --border:   rgba(124,58,237,0.18);
+  --card-bg:  rgba(255,255,255,0.03);
+  --mono:     'Space Mono', monospace;
+  --sans:     'Space Grotesk', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--white); overflow-x: hidden; line-height: 1.6; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--violet3); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 6%;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 18px; font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+.logo-mark {
+  width: 32px; height: 32px;
+  background: var(--violet);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.logo-mark::after {
+  content: '';
+  position: absolute; top: -4px; right: -4px;
+  width: 14px; height: 14px;
+  background: var(--cyan);
+  border-radius: 50%;
+}
+.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--violet); color: #fff !important;
+  padding: 8px 20px; border-radius: 8px; font-size: 14px !important;
+  font-weight: 600 !important; transition: background .2s !important;
+}
+.nav-cta:hover { background: var(--violet2) !important; }
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav-hamburger span { width: 22px; height: 2px; background: var(--white); border-radius: 1px; display: block; transition: .3s; }
+
+/* ── MARQUEE TICKER ── */
+.ticker-wrap {
+  background: var(--violet3);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  height: 34px;
+  display: flex; align-items: center;
+  margin-top: 64px;
+}
+.ticker-track {
+  display: flex; gap: 0;
+  animation: ticker 28s linear infinite;
+  white-space: nowrap;
+}
+.ticker-track span {
+  font-family: var(--mono);
+  font-size: 11px; color: rgba(255,255,255,0.85);
+  padding: 0 28px;
+  letter-spacing: 0.5px;
+}
+.ticker-track span::before { content: '▸  '; color: var(--cyan); }
+@keyframes ticker { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+/* ── HERO ── */
+.hero {
+  min-height: calc(100vh - 98px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 80px 6% 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -200px; right: -100px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(124,58,237,.22) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -200px; left: 10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(6,182,212,.10) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(124,58,237,.12);
+  border: 1px solid rgba(124,58,237,.3);
+  color: var(--violet2);
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  padding: 6px 14px; border-radius: 100px;
+  margin-bottom: 24px; letter-spacing: 1px; text-transform: uppercase;
+}
+.hero-tag .pulse {
+  width: 7px; height: 7px; background: var(--cyan); border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
+
+.hero h1 {
+  font-size: clamp(38px, 5.5vw, 72px);
+  font-weight: 700; line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+.hero h1 em { font-style: normal; color: var(--violet2); }
+.hero h1 .stroke {
+  -webkit-text-stroke: 1.5px var(--violet2);
+  color: transparent;
+}
+.hero-sub {
+  font-size: 17px; color: var(--muted); line-height: 1.7;
+  max-width: 480px; margin-bottom: 36px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--violet); color: #fff;
+  padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600;
+  text-decoration: none; display: inline-block;
+  transition: background .2s, transform .15s;
+  border: none; cursor: pointer; font-family: var(--sans);
+}
+.btn-primary:hover { background: var(--violet2); transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent; color: var(--white);
+  padding: 13px 28px; border-radius: 10px; font-size: 15px; font-weight: 500;
+  text-decoration: none; border: 1px solid rgba(255,255,255,.15);
+  display: inline-block; transition: border-color .2s, background .2s;
+  font-family: var(--sans); cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--violet2); background: rgba(124,58,237,.08); }
+
+.hero-stats {
+  display: flex; gap: 36px; margin-top: 48px;
+  padding-top: 32px; border-top: 1px solid rgba(255,255,255,.07);
+}
+.stat-num { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--white); }
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+/* ── HERO VISUAL ── */
+.hero-visual { display: flex; justify-content: center; align-items: center; position: relative; }
+.product-showcase {
+  width: 420px; height: 420px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(124,58,237,.25);
+}
+.ring-1 { width: 340px; height: 340px; animation: spin 18s linear infinite; }
+.ring-2 { width: 260px; height: 260px; animation: spin 12s linear infinite reverse; border-color: rgba(6,182,212,.2); }
+
+.orbit-dot {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--violet2);
+  top: -4px; left: 50%; transform: translateX(-50%);
+}
+.ring-2 .orbit-dot { background: var(--cyan); }
+
+@keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+
+.product-card-hero {
+  width: 220px; height: 300px;
+  background: linear-gradient(145deg, #1A1A28, #0F0F1A);
+  border-radius: 24px;
+  border: 1px solid rgba(124,58,237,.35);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 12px;
+  box-shadow: 0 0 60px rgba(124,58,237,.18), inset 0 1px 0 rgba(255,255,255,.06);
+  z-index: 2; position: relative;
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+.product-emoji { font-size: 72px; filter: drop-shadow(0 0 20px rgba(124,58,237,.5)); }
+.product-card-hero h3 { font-family: var(--mono); font-size: 14px; color: var(--white); text-align: center; }
+.product-card-hero p { font-size: 12px; color: var(--muted); text-align: center; }
+
+.hero-badge {
+  position: absolute; top: 30px; right: -10px;
+  background: rgba(6,182,212,.12);
+  border: 1px solid rgba(6,182,212,.3);
+  border-radius: 10px; padding: 10px 14px; z-index: 3;
+}
+.hero-badge span { font-family: var(--mono); font-size: 11px; color: var(--cyan); display: block; }
+.hero-badge strong { font-size: 18px; color: var(--white); }
+
+.hero-badge2 {
+  position: absolute; bottom: 40px; left: -20px;
+  background: rgba(124,58,237,.12);
+  border: 1px solid rgba(124,58,237,.3);
+  border-radius: 10px; padding: 10px 14px; z-index: 3;
+}
+.hero-badge2 span { font-family: var(--mono); font-size: 11px; color: var(--violet2); display: block; }
+.hero-badge2 strong { font-size: 16px; color: var(--white); }
+
+/* ── SECTIONS SHARED ── */
+section { padding: 90px 6%; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-eyebrow {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  color: var(--violet2); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 46px); font-weight: 700;
+  letter-spacing: -1.5px; color: var(--white); margin-bottom: 16px; line-height: 1.1;
+}
+.section-sub { font-size: 16px; color: var(--muted); max-width: 560px; line-height: 1.7; margin-bottom: 52px; }
+
+/* ── PRODUCTS GRID ── */
+.products { background: var(--bg2); }
+.products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.product-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+  cursor: pointer;
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(124,58,237,.4);
+  box-shadow: 0 16px 48px rgba(124,58,237,.15);
+}
+.product-card.featured { border-color: rgba(124,58,237,.5); }
+.product-card.featured::before {
+  content: 'NEW';
+  position: absolute; top: 16px; right: 16px;
+  background: var(--violet); color: #fff;
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  padding: 4px 10px; border-radius: 100px; letter-spacing: 1px;
+}
+
+.card-thumb {
+  height: 200px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px; position: relative; overflow: hidden;
+}
+.card-thumb::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at center, transparent 40%, rgba(10,10,15,.6) 100%);
+}
+
+.card-body { padding: 24px; }
+.card-category {
+  font-family: var(--mono); font-size: 10px; color: var(--muted);
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px;
+}
+.card-body h3 { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.card-body p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+.card-specs {
+  display: flex; gap: 16px; margin-bottom: 20px;
+  padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.spec { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; }
+.card-price { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--white); }
+.card-price span { font-size: 13px; text-decoration: line-through; color: var(--muted); font-weight: 400; margin-right: 6px; }
+.btn-card {
+  background: rgba(124,58,237,.15); border: 1px solid rgba(124,58,237,.35);
+  color: var(--violet2); padding: 8px 16px; border-radius: 8px;
+  font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid rgba(124,58,237,.35);
+  transition: background .2s; font-family: var(--sans);
+}
+.btn-card:hover { background: var(--violet); color: #fff; border-color: var(--violet); }
+
+/* ── FEATURES ── */
+.features { background: var(--bg); }
+.features-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.features-left .big-stat {
+  font-family: var(--mono); font-size: clamp(72px, 10vw, 120px);
+  font-weight: 700; line-height: 1;
+  background: linear-gradient(135deg, var(--violet), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 12px;
+}
+.features-left p { font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 380px; }
+
+.features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.feature-item {
+  background: var(--bg3);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 16px; padding: 24px;
+  transition: border-color .25s, transform .25s;
+}
+.feature-item:hover { border-color: rgba(124,58,237,.3); transform: translateY(-3px); }
+.feature-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 14px;
+}
+.feature-item h4 { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.feature-item p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ── BRANDS MARQUEE ── */
+.brands { background: var(--bg2); padding: 48px 0; overflow: hidden; }
+.brands-label { text-align: center; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+.brands-track { display: flex; animation: scroll 20s linear infinite; width: max-content; }
+.brand-item {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 40px; white-space: nowrap;
+  color: rgba(255,255,255,.3); font-family: var(--mono); font-size: 15px; font-weight: 700;
+  letter-spacing: 1px;
+}
+.brand-item span { font-size: 20px; }
+@keyframes scroll { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+/* ── DEALS ── */
+.deals { background: var(--bg); }
+.deals-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 20px; }
+.deal-card {
+  border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.07);
+  position: relative;
+  transition: transform .25s, box-shadow .25s;
+  cursor: pointer;
+}
+.deal-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+.deal-featured { background: linear-gradient(145deg, #1A0A2E, #0D0720); }
+.deal-cyan { background: linear-gradient(145deg, #031A1F, #030E12); }
+.deal-dark { background: linear-gradient(145deg, #14141C, #0A0A10); }
+
+.deal-tag {
+  position: absolute; top: 20px; left: 20px;
+  background: rgba(255,255,255,.1); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.15);
+  color: #fff; font-family: var(--mono); font-size: 11px; font-weight: 700;
+  padding: 5px 12px; border-radius: 100px; letter-spacing: 0.5px;
+}
+.deal-inner { padding: 32px 28px 28px; }
+.deal-emoji { font-size: 52px; display: block; margin: 24px 0 18px; }
+.deal-inner h3 { font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.deal-inner p { font-size: 13px; color: rgba(255,255,255,.55); margin-bottom: 24px; line-height: 1.5; }
+.deal-price-row { display: flex; align-items: center; justify-content: space-between; }
+.deal-price { font-family: var(--mono); font-size: 24px; font-weight: 700; color: var(--white); }
+.deal-save { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
+.deal-btn {
+  display: inline-block; padding: 10px 20px;
+  border-radius: 8px; font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: .2s; cursor: pointer; border: none;
+  font-family: var(--sans);
+}
+.deal-btn-violet { background: var(--violet); color: #fff; }
+.deal-btn-violet:hover { background: var(--violet2); }
+.deal-btn-cyan { background: var(--cyan); color: #000; }
+.deal-btn-cyan:hover { opacity: .85; }
+.deal-btn-ghost { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.12); }
+.deal-btn-ghost:hover { background: rgba(255,255,255,.14); }
+
+/* ── TESTIMONIALS ── */
+.testimonials { background: var(--bg2); }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.testi-card {
+  background: var(--bg3);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 20px; padding: 28px;
+  transition: border-color .25s;
+}
+.testi-card:hover { border-color: rgba(124,58,237,.25); }
+.stars { color: var(--violet2); font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+.testi-card q {
+  font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.7;
+  display: block; margin-bottom: 20px; font-style: italic; quotes: none;
+}
+.testi-author { display: flex; align-items: center; gap: 10px; }
+.avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; color: #fff; flex-shrink: 0;
+}
+.author-name { font-size: 14px; font-weight: 600; color: var(--white); }
+.author-tag { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── NEWSLETTER ── */
+.newsletter {
+  background: linear-gradient(135deg, #110828 0%, #0A0A0F 50%, #03141A 100%);
+  text-align: center; padding: 100px 6%;
+  position: relative; overflow: hidden;
+}
+.newsletter::before {
+  content: ''; position: absolute; top: -150px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(124,58,237,.18) 0%, transparent 65%);
+}
+.newsletter h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 700; letter-spacing: -1.5px; margin-bottom: 14px; position: relative; }
+.newsletter p { font-size: 16px; color: var(--muted); margin-bottom: 36px; position: relative; }
+.email-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; position: relative; }
+.email-form input {
+  flex: 1; padding: 14px 18px; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1); border-radius: 10px;
+  color: var(--white); font-size: 14px; font-family: var(--sans); outline: none;
+  transition: border-color .2s;
+}
+.email-form input:focus { border-color: var(--violet); }
+.email-form input::placeholder { color: var(--muted); }
+
+/* ── SPEC TABLE ── */
+.specs { background: var(--bg3); }
+.spec-tabs { display: flex; gap: 8px; margin-bottom: 40px; flex-wrap: wrap; }
+.spec-tab {
+  padding: 9px 20px; border-radius: 8px; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: .2s; border: 1px solid rgba(255,255,255,.1);
+  background: transparent; color: var(--muted); font-family: var(--sans);
+}
+.spec-tab.active { background: var(--violet); color: #fff; border-color: var(--violet); }
+.spec-tab:hover:not(.active) { border-color: rgba(124,58,237,.3); color: var(--white); }
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-table tr { border-bottom: 1px solid rgba(255,255,255,.05); }
+.spec-table tr:last-child { border: none; }
+.spec-table td { padding: 14px 0; font-size: 14px; }
+.spec-table td:first-child { color: var(--muted); font-family: var(--mono); font-size: 12px; width: 40%; }
+.spec-table td:last-child { color: var(--white); font-weight: 500; }
+
+/* ── FOOTER ── */
+footer { background: var(--bg2); padding: 64px 6% 28px; border-top: 1px solid rgba(255,255,255,.05); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-brand p { font-size: 13px; color: var(--muted); margin: 16px 0 24px; line-height: 1.7; max-width: 280px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 14px; text-decoration: none; font-weight: 700;
+  transition: .2s;
+}
+.social-btn:hover { background: var(--violet); color: #fff; border-color: var(--violet); }
+.footer-col h5 { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; font-family: var(--mono); }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { color: rgba(255,255,255,.55); text-decoration: none; font-size: 14px; transition: color .2s; }
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.05); padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+}
+.footer-bottom a { color: var(--muted); text-decoration: none; margin-left: 20px; }
+
+/* ── CART TOAST ── */
+.cart-toast {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  background: var(--violet); color: #fff;
+  padding: 14px 22px; border-radius: 12px;
+  font-size: 14px; font-weight: 600;
+  display: flex; align-items: center; gap: 10px;
+  transform: translateY(100px); opacity: 0;
+  transition: .35s cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 8px 32px rgba(124,58,237,.35);
+}
+.cart-toast.show { transform: translateY(0); opacity: 1; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .deals-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .hero-visual { display: none; }
+  .hero-stats { justify-content: center; }
+  .hero-sub { margin: 0 auto 36px; }
+  .hero-actions { justify-content: center; }
+  .features-layout { grid-template-columns: 1fr; gap: 40px; }
+  .testi-grid { grid-template-columns: 1fr; }
+  nav .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: fixed; top: 64px; left: 0; right: 0;
+    background: rgba(10,10,15,.98); backdrop-filter: blur(16px);
+    padding: 24px 6%; gap: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+}
+@media (max-width: 640px) {
+  .products-grid, .deals-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  section { padding: 64px 5%; }
+  .spec-tabs { gap: 6px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .email-form { flex-direction: column; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── CART TOAST ── -->
+<div class="cart-toast" id="cartToast">🛒 Added to cart!</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">N</div>
+    NexCore
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#deals">Deals</a></li>
+    <li><a href="#specs">Specs</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#products" class="nav-cta">Shop Now</a></li>
+  </ul>
+  <button class="nav-hamburger" id="navHamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── TICKER ── -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker">
+    <span>NexCore X1 Pro — 4nm Chip</span>
+    <span>48MP Triple Camera</span>
+    <span>5000mAh · 120W Charge</span>
+    <span>OLED 6.7" 144Hz Display</span>
+    <span>NexBook Ultra — 32GB RAM</span>
+    <span>2TB NVMe SSD</span>
+    <span>18hr Battery Life</span>
+    <span>NexBuds Pro — ANC 40dB</span>
+    <span>Spatial Audio</span>
+    <span>IPX5 Water Resistant</span>
+    <span>Free Shipping on ₹5000+</span>
+    <span>NexCore X1 Pro — 4nm Chip</span>
+    <span>48MP Triple Camera</span>
+    <span>5000mAh · 120W Charge</span>
+    <span>OLED 6.7" 144Hz Display</span>
+    <span>NexBook Ultra — 32GB RAM</span>
+    <span>2TB NVMe SSD</span>
+    <span>18hr Battery Life</span>
+    <span>NexBuds Pro — ANC 40dB</span>
+    <span>Spatial Audio</span>
+    <span>IPX5 Water Resistant</span>
+    <span>Free Shipping on ₹5000+</span>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag"><span class="pulse"></span>Just Launched — X1 Pro Series</div>
+    <h1>The Future<br>of <em>Tech</em> is<br><span class="stroke">Here.</span></h1>
+    <p class="hero-sub">NexCore builds machines that think faster, feel lighter, and last longer. Premium tech engineered for the way you actually live.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Products →</a>
+      <a href="#specs" class="btn-ghost">View Specs</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4nm</div>
+        <div class="stat-label">Chip Process Node</div>
+      </div>
+      <div>
+        <div class="stat-num">144Hz</div>
+        <div class="stat-label">OLED Refresh Rate</div>
+      </div>
+      <div>
+        <div class="stat-num">18hr</div>
+        <div class="stat-label">Real Battery Life</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="product-showcase">
+      <div class="orbit-ring ring-1"><div class="orbit-dot"></div></div>
+      <div class="orbit-ring ring-2"><div class="orbit-dot"></div></div>
+      <div class="product-card-hero">
+        <div class="product-emoji" id="heroEmoji">📱</div>
+        <h3>NexCore X1 Pro</h3>
+        <p>Starting ₹74,999</p>
+      </div>
+      <div class="hero-badge">
+        <span>DISPLAY</span>
+        <strong>6.7" OLED</strong>
+      </div>
+      <div class="hero-badge2">
+        <span>BATTERY</span>
+        <strong>5000 mAh</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section class="products" id="products">
+  <div class="section-inner">
+    <div class="section-eyebrow">Our Lineup</div>
+    <h2 class="section-title">Engineered to impress.</h2>
+    <p class="section-sub">Every NexCore product is built from the ground up — no compromises on performance, display, or durability.</p>
+    <div class="products-grid">
+
+      <div class="product-card featured">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#1A0A2E,#2D1050)">📱</div>
+        <div class="card-body">
+          <div class="card-category">Smartphone</div>
+          <h3>NexCore X1 Pro</h3>
+          <p>Our flagship phone. 4nm chip, 48MP camera system, and an OLED display you have to see to believe.</p>
+          <div class="card-specs">
+            <span class="spec">4nm · Octa-core</span>
+            <span class="spec">12GB RAM</span>
+            <span class="spec">256GB</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price"><span>₹84,999</span>₹74,999</div>
+            <button class="btn-card" onclick="addToCart('NexCore X1 Pro')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#031A1F,#062830)">💻</div>
+        <div class="card-body">
+          <div class="card-category">Laptop</div>
+          <h3>NexBook Ultra 15</h3>
+          <p>32GB RAM, 2TB NVMe SSD, and 18 hours of real-world battery. Built for creators and developers.</p>
+          <div class="card-specs">
+            <span class="spec">Intel i9-14</span>
+            <span class="spec">32GB DDR5</span>
+            <span class="spec">2TB SSD</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price"><span>₹1,49,999</span>₹1,29,999</div>
+            <button class="btn-card" onclick="addToCart('NexBook Ultra 15')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#100820,#1A1030)">🎧</div>
+        <div class="card-body">
+          <div class="card-category">Audio</div>
+          <h3>NexBuds Pro</h3>
+          <p>40dB active noise cancellation, spatial audio, and 32 hours total battery. The last earbuds you'll buy.</p>
+          <div class="card-specs">
+            <span class="spec">ANC 40dB</span>
+            <span class="spec">32hr total</span>
+            <span class="spec">IPX5</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price"><span>₹24,999</span>₹18,999</div>
+            <button class="btn-card" onclick="addToCart('NexBuds Pro')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#0A1A0A,#122012)">⌚</div>
+        <div class="card-body">
+          <div class="card-category">Wearable</div>
+          <h3>NexWatch S3</h3>
+          <p>Always-on AMOLED display, ECG monitoring, GPS, and 7-day battery life in a 44mm titanium case.</p>
+          <div class="card-specs">
+            <span class="spec">AMOLED</span>
+            <span class="spec">ECG + SpO2</span>
+            <span class="spec">7-day</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price"><span>₹32,999</span>₹26,999</div>
+            <button class="btn-card" onclick="addToCart('NexWatch S3')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card featured">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#1A0808,#2A1010)">🖥️</div>
+        <div class="card-body">
+          <div class="card-category">Monitor</div>
+          <h3>NexView 4K Pro</h3>
+          <p>32-inch 4K OLED monitor at 120Hz. 99% DCI-P3 colour, factory calibrated, with USB-C 140W power delivery.</p>
+          <div class="card-specs">
+            <span class="spec">4K OLED</span>
+            <span class="spec">120Hz</span>
+            <span class="spec">USB-C 140W</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price"><span>₹89,999</span>₹72,999</div>
+            <button class="btn-card" onclick="addToCart('NexView 4K Pro')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#081020,#0D1A30)">⌨️</div>
+        <div class="card-body">
+          <div class="card-category">Peripherals</div>
+          <h3>NexKey Wireless</h3>
+          <p>Low-profile mechanical switches, per-key RGB, 3-device Bluetooth, and 6-month battery life. Silent but powerful.</p>
+          <div class="card-specs">
+            <span class="spec">Mech. Switch</span>
+            <span class="spec">3-device BT</span>
+            <span class="spec">RGB</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price"><span>₹12,999</span>₹8,999</div>
+            <button class="btn-card" onclick="addToCart('NexKey Wireless')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── BRANDS ── -->
+<section class="brands">
+  <div class="brands-label">Trusted by teams at</div>
+  <div class="brands-track" id="brandsTrack">
+    <div class="brand-item"><span>🔵</span> TechCorp India</div>
+    <div class="brand-item"><span>🟣</span> Infosys</div>
+    <div class="brand-item"><span>🟠</span> Wipro Digital</div>
+    <div class="brand-item"><span>🔴</span> Zomato</div>
+    <div class="brand-item"><span>🟢</span> Byju's</div>
+    <div class="brand-item"><span>🔵</span> Razorpay</div>
+    <div class="brand-item"><span>🟡</span> Swiggy</div>
+    <div class="brand-item"><span>🟣</span> Meesho</div>
+    <div class="brand-item"><span>🔵</span> TechCorp India</div>
+    <div class="brand-item"><span>🟣</span> Infosys</div>
+    <div class="brand-item"><span>🟠</span> Wipro Digital</div>
+    <div class="brand-item"><span>🔴</span> Zomato</div>
+    <div class="brand-item"><span>🟢</span> Byju's</div>
+    <div class="brand-item"><span>🔵</span> Razorpay</div>
+    <div class="brand-item"><span>🟡</span> Swiggy</div>
+    <div class="brand-item"><span>🟣</span> Meesho</div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="features-layout">
+      <div class="features-left">
+        <div class="section-eyebrow">Why NexCore</div>
+        <div class="big-stat">4nm</div>
+        <h2 class="section-title" style="margin-bottom:16px">Chip. Camera.<br>Battery. All best-in-class.</h2>
+        <p>We don't make compromises. Every NexCore product leads its category in at least three performance benchmarks — and we publish the data to prove it.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon" style="background:rgba(124,58,237,.15)">⚡</div>
+          <h4>4nm Chip Performance</h4>
+          <p>Our custom silicon delivers desktop-class performance in a phone-sized package with 40% better efficiency.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon" style="background:rgba(6,182,212,.12)">📷</div>
+          <h4>48MP ProCamera</h4>
+          <p>Triple-sensor array with computational photography, 8K video, and night mode that actually works.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon" style="background:rgba(16,185,129,.12)">🔋</div>
+          <h4>All-Day Battery</h4>
+          <p>5000mAh cell with 120W fast charging. 0 to 100% in 22 minutes. Wireless charge included.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon" style="background:rgba(245,158,11,.12)">🛡️</div>
+          <h4>Military-Grade Build</h4>
+          <p>IP68 rated, Gorilla Glass Victus 3, and aircraft-grade aluminium frame. Survives 1.5m water drops.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon" style="background:rgba(239,68,68,.12)">🖥️</div>
+          <h4>OLED 144Hz Display</h4>
+          <p>6.7" adaptive OLED that adjusts refresh rate from 1Hz to 144Hz automatically to save power.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon" style="background:rgba(124,58,237,.12)">🔒</div>
+          <h4>NexShield Security</h4>
+          <p>On-device AI encryption, ultrasonic fingerprint, and face unlock with anti-spoofing liveness check.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEALS ── -->
+<section class="deals" id="deals">
+  <div class="section-inner">
+    <div class="section-eyebrow">Limited Offers</div>
+    <h2 class="section-title">Today's hot deals.</h2>
+    <p class="section-sub">Prices drop without warning. Grab yours before the offer ends.</p>
+    <div class="deals-grid">
+      <div class="deal-card deal-featured">
+        <span class="deal-tag">🔥 HOT DEAL</span>
+        <div class="deal-inner">
+          <span class="deal-emoji">📱</span>
+          <h3>NexCore X1 Pro 512GB</h3>
+          <p>The full beast configuration. 512GB storage, 16GB RAM, and priority camera processing.</p>
+          <div class="deal-price-row">
+            <div>
+              <div class="deal-price">₹89,999</div>
+              <div class="deal-save">Save ₹20,000 today</div>
+            </div>
+            <button class="deal-btn deal-btn-violet" onclick="addToCart('X1 Pro 512GB')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="deal-card deal-cyan">
+        <span class="deal-tag">⏰ 24HR ONLY</span>
+        <div class="deal-inner">
+          <span class="deal-emoji">🎧</span>
+          <h3>NexBuds Pro + Case Bundle</h3>
+          <p>Free premium leather case worth ₹3,999 with every NexBuds Pro purchase today.</p>
+          <div class="deal-price-row">
+            <div>
+              <div class="deal-price">₹18,999</div>
+              <div class="deal-save">+ Free Case (₹3,999)</div>
+            </div>
+            <button class="deal-btn deal-btn-cyan" onclick="addToCart('NexBuds Pro Bundle')">Grab It</button>
+          </div>
+        </div>
+      </div>
+      <div class="deal-card deal-dark">
+        <span class="deal-tag">🎓 STUDENT</span>
+        <div class="deal-inner">
+          <span class="deal-emoji">💻</span>
+          <h3>NexBook Ultra — Student Price</h3>
+          <p>Verified students get an additional ₹15,000 off on the NexBook Ultra 15.</p>
+          <div class="deal-price-row">
+            <div>
+              <div class="deal-price">₹1,14,999</div>
+              <div class="deal-save">Extra ₹15,000 off</div>
+            </div>
+            <button class="deal-btn deal-btn-ghost" onclick="addToCart('NexBook Student')">Verify & Buy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SPECS ── -->
+<section class="specs" id="specs">
+  <div class="section-inner">
+    <div class="section-eyebrow">Technical Specs</div>
+    <h2 class="section-title">Every number, published.</h2>
+    <p class="section-sub">We believe in radical transparency. Here are the full specs — no asterisks, no fine print.</p>
+    <div class="spec-tabs">
+      <button class="spec-tab active" onclick="showSpec('phone', this)">📱 X1 Pro</button>
+      <button class="spec-tab" onclick="showSpec('laptop', this)">💻 NexBook Ultra</button>
+      <button class="spec-tab" onclick="showSpec('buds', this)">🎧 NexBuds Pro</button>
+      <button class="spec-tab" onclick="showSpec('watch', this)">⌚ NexWatch S3</button>
+    </div>
+    <div id="spec-content">
+      <table class="spec-table" id="spec-phone">
+        <tr><td>Processor</td><td>NexChip A1 · 4nm · Octa-core (3.2GHz + 2.4GHz)</td></tr>
+        <tr><td>RAM</td><td>12GB LPDDR5X / 16GB LPDDR5X</td></tr>
+        <tr><td>Storage</td><td>256GB / 512GB UFS 4.0</td></tr>
+        <tr><td>Display</td><td>6.7" OLED, 2800×1260, 144Hz adaptive, HDR10+, 1000 nits peak</td></tr>
+        <tr><td>Rear Camera</td><td>48MP f/1.7 (main) + 12MP f/2.2 (ultrawide) + 10MP f/3.0 (5× telephoto)</td></tr>
+        <tr><td>Front Camera</td><td>20MP f/2.4, autofocus, 4K video</td></tr>
+        <tr><td>Battery</td><td>5000 mAh · 120W wired · 50W wireless · 10W reverse wireless</td></tr>
+        <tr><td>Connectivity</td><td>5G Sub-6 + mmWave · Wi-Fi 7 · Bluetooth 5.4 · NFC · UWB</td></tr>
+        <tr><td>Durability</td><td>IP68 · Gorilla Glass Victus 3 · Aluminium frame</td></tr>
+        <tr><td>OS</td><td>NexOS 3.0 based on Android 15</td></tr>
+        <tr><td>Dimensions</td><td>161.5 × 75.6 × 8.1 mm · 198g</td></tr>
+        <tr><td>Price</td><td>₹74,999 (12+256GB) · ₹89,999 (16+512GB)</td></tr>
+      </table>
+      <table class="spec-table" id="spec-laptop" style="display:none">
+        <tr><td>Processor</td><td>Intel Core i9-14900H · 14 cores · 5.8GHz turbo</td></tr>
+        <tr><td>RAM</td><td>32GB DDR5-5600 (upgradeable to 64GB)</td></tr>
+        <tr><td>Storage</td><td>2TB PCIe Gen 5 NVMe SSD (7400 MB/s read)</td></tr>
+        <tr><td>Display</td><td>15.6" OLED, 2880×1800, 120Hz, 100% DCI-P3, factory calibrated</td></tr>
+        <tr><td>GPU</td><td>NVIDIA RTX 4060 8GB GDDR6 + Intel Arc Graphics</td></tr>
+        <tr><td>Battery</td><td>99.9 Wh · 18hr rated · 140W GaN charger included</td></tr>
+        <tr><td>Connectivity</td><td>Wi-Fi 7 · BT 5.4 · Thunderbolt 4 ×2 · USB-A ×3 · HDMI 2.1 · SD card</td></tr>
+        <tr><td>Keyboard</td><td>Backlit · 1.5mm travel · Fingerprint reader integrated</td></tr>
+        <tr><td>Webcam</td><td>4K IR webcam · Windows Hello · Privacy shutter</td></tr>
+        <tr><td>Weight</td><td>1.62 kg</td></tr>
+        <tr><td>Price</td><td>₹1,29,999</td></tr>
+      </table>
+      <table class="spec-table" id="spec-buds" style="display:none">
+        <tr><td>Driver</td><td>11mm dynamic + balanced armature hybrid</td></tr>
+        <tr><td>ANC</td><td>Active Noise Cancellation up to 40dB</td></tr>
+        <tr><td>Audio</td><td>Spatial Audio · Dolby Atmos · Hi-Res Wireless (LDAC)</td></tr>
+        <tr><td>Battery (buds)</td><td>8 hours ANC on · 11 hours ANC off</td></tr>
+        <tr><td>Battery (total)</td><td>32 hours with case (ANC on)</td></tr>
+        <tr><td>Charging</td><td>USB-C · 10min = 2hr playback · Qi wireless case</td></tr>
+        <tr><td>Connectivity</td><td>Bluetooth 5.4 · Multipoint (3 devices)</td></tr>
+        <tr><td>Microphone</td><td>6-mic array · AI beamforming · Wind noise reduction</td></tr>
+        <tr><td>Durability</td><td>IPX5 (buds) · IPX4 (case)</td></tr>
+        <tr><td>Price</td><td>₹18,999</td></tr>
+      </table>
+      <table class="spec-table" id="spec-watch" style="display:none">
+        <tr><td>Display</td><td>1.9" AMOLED · Always-on · 2000 nits · Sapphire glass</td></tr>
+        <tr><td>Health</td><td>ECG · SpO2 · Blood pressure · Skin temp · HRV</td></tr>
+        <tr><td>GPS</td><td>Dual-frequency GPS + GLONASS + Galileo + BeiDou</td></tr>
+        <tr><td>Battery</td><td>7 days (normal) · 20 days (power save) · 72hr GPS track</td></tr>
+        <tr><td>Charging</td><td>Magnetic fast charge · 0 to 100% in 60min</td></tr>
+        <tr><td>Water Resistance</td><td>5ATM + IP68 (50m swim)</td></tr>
+        <tr><td>Sensors</td><td>Accelerometer · Gyro · Barometer · Compass · Ambient light</td></tr>
+        <tr><td>Case</td><td>44mm Titanium Grade 5</td></tr>
+        <tr><td>Connectivity</td><td>Bluetooth 5.3 · Wi-Fi · NFC (payments)</td></tr>
+        <tr><td>Price</td><td>₹26,999</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials" id="reviews" style="background:var(--bg2)">
+  <div class="section-inner">
+    <div class="section-eyebrow">Reviews</div>
+    <h2 class="section-title">Real people. Real opinions.</h2>
+    <p class="section-sub">We don't cherry-pick. These are the most recent verified purchase reviews on our platform.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <q>I've used iPhones for 8 years. Switched to X1 Pro last month and genuinely cannot go back. The camera in low light is insane, and I'm charging maybe once every two days.</q>
+        <div class="testi-author">
+          <div class="avatar" style="background:#7C3AED">AK</div>
+          <div>
+            <div class="author-name">Arjun Kapoor</div>
+            <div class="author-tag">Verified · X1 Pro 12+256</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <q>NexBook Ultra replaced my MacBook Pro and a Windows gaming PC. I do 4K video editing and 3D rendering on it. Zero thermal throttling even after 3 hours of sustained load.</q>
+        <div class="testi-author">
+          <div class="avatar" style="background:#06B6D4">PS</div>
+          <div>
+            <div class="author-name">Priya Sharma</div>
+            <div class="author-tag">Verified · NexBook Ultra 15</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <q>NexBuds Pro on a noisy metro train is like putting on a soundproof room. Call quality is so good my clients stopped complaining about background noise. Best purchase of the year.</q>
+        <div class="testi-author">
+          <div class="avatar" style="background:#F5A623">RM</div>
+          <div>
+            <div class="author-name">Rahul Mehta</div>
+            <div class="author-tag">Verified · NexBuds Pro</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section class="newsletter" id="contact">
+  <h2>Be first. Always.</h2>
+  <p>Get early access to launches, member-only prices, and tech deep-dives before anyone else.</p>
+  <div class="email-form">
+    <input type="email" placeholder="your@email.com" id="emailInput">
+    <button class="btn-primary" onclick="subscribeEmail()">Subscribe</button>
+  </div>
+  <p style="font-size:12px; color:var(--muted); margin-top:14px; position:relative;">No spam. Unsubscribe any time. We hate pushy emails too.</p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none">
+        <div class="logo-mark" style="width:28px;height:28px;font-size:11px">N</div>
+        NexCore
+      </a>
+      <p>Next-generation consumer electronics designed and engineered for people who demand the best. Made in India. Sold worldwide.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">tw</a>
+        <a href="#" class="social-btn">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="#products">Smartphones</a></li>
+        <li><a href="#products">Laptops</a></li>
+        <li><a href="#products">Earbuds</a></li>
+        <li><a href="#products">Smartwatches</a></li>
+        <li><a href="#products">Monitors</a></li>
+        <li><a href="#products">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Service Centres</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#specs">Specifications</a></li>
+        <li><a href="#">User Manuals</a></li>
+        <li><a href="#">Track Order</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About NexCore</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Kit</a></li>
+        <li><a href="#">Partners</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 NexCore Technologies Pvt. Ltd. All rights reserved.</span>
+    <div>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav hamburger
+document.getElementById('navHamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('#navLinks a').forEach(a =>
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'))
+);
+
+// Cart toast
+function addToCart(name) {
+  const t = document.getElementById('cartToast');
+  t.textContent = '🛒 ' + name + ' added to cart!';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// Spec tabs
+function showSpec(id, btn) {
+  ['spec-phone','spec-laptop','spec-buds','spec-watch'].forEach(s => {
+    document.getElementById(s).style.display = 'none';
+  });
+  document.getElementById('spec-' + id).style.display = 'table';
+  document.querySelectorAll('.spec-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// Newsletter
+function subscribeEmail() {
+  const inp = document.getElementById('emailInput');
+  if (!inp.value.trim() || !inp.value.includes('@')) {
+    inp.style.borderColor = '#EF4444';
+    setTimeout(() => inp.style.borderColor = '', 1200);
+    return;
+  }
+  const btn = document.querySelector('.email-form .btn-primary');
+  btn.textContent = '✓ Subscribed!';
+  btn.style.background = '#059669';
+  inp.value = '';
+  btn.disabled = true;
+}
+
+// Rotating hero product
+const products = [
+  { emoji: '📱', name: 'NexCore X1 Pro', price: 'Starting ₹74,999' },
+  { emoji: '💻', name: 'NexBook Ultra', price: 'Starting ₹1,29,999' },
+  { emoji: '🎧', name: 'NexBuds Pro',   price: 'Starting ₹18,999' },
+  { emoji: '⌚', name: 'NexWatch S3',   price: 'Starting ₹26,999' },
+];
+let pi = 0;
+setInterval(() => {
+  pi = (pi + 1) % products.length;
+  const p = products[pi];
+  const card = document.querySelector('.product-card-hero');
+  card.style.opacity = '0';
+  setTimeout(() => {
+    document.getElementById('heroEmoji').textContent = p.emoji;
+    card.querySelector('h3').textContent = p.name;
+    card.querySelector('p').textContent = p.price;
+    card.style.opacity = '1';
+  }, 300);
+}, 3000);
+
+// Scroll fade-in
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.product-card, .feature-item, .testi-card, .deal-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(22px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease, border-color .3s, box-shadow .3s';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
